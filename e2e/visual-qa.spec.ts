@@ -71,6 +71,9 @@ const LIGHT = {
   textMuted: "#6B6572",
   border: "#C9C5D0",
   accent: "#FF6B47",
+  // CUA-60: finalized WCAG-AA hover/pressed values (4.84:1 and 4.57:1 vs charcoal)
+  accentHover: "#F76C4C",
+  accentPressed: "#F36648",
   accentOnLight: "#D44A28",
   error: "#E63946",
 };
@@ -139,6 +142,21 @@ test.describe("CUA-49 Visual QA — Cuap landing + primitives", () => {
     expect(ratio).toBeGreaterThanOrEqual(4.5);
   });
 
+  // Hover/pressed states — same charcoal-on-accent rule (CUA-57 regression guard).
+  // Expected to pass ≥ 4.5:1. If either fails, raise a brand-side design call to
+  // lighten/shift the hover hue before merging.
+  test("contrast: dark text on accent-hover ≥ 4.5 (CUA-57)", async () => {
+    const ratio = contrastRatio("#2D2A32", LIGHT.accentHover);
+    console.log(`  dark text on accent-hover: ${ratio.toFixed(2)}`);
+    expect(ratio).toBeGreaterThanOrEqual(4.5);
+  });
+
+  test("contrast: dark text on accent-pressed ≥ 4.5 (CUA-57)", async () => {
+    const ratio = contrastRatio("#2D2A32", LIGHT.accentPressed);
+    console.log(`  dark text on accent-pressed: ${ratio.toFixed(2)}`);
+    expect(ratio).toBeGreaterThanOrEqual(4.5);
+  });
+
   // ── 3. WCAG AA contrast — dark ───────────────────────────────────────────
   test("contrast: dark body text on bg ≥ 4.5", async () => {
     const ratio = contrastRatio(DARK.text, DARK.bg);
@@ -166,7 +184,7 @@ test.describe("CUA-49 Visual QA — Cuap landing + primitives", () => {
     // Check key landmarks exist
     await expect(page.locator("header")).toBeVisible();
     await expect(page.locator("main")).toBeVisible();
-    await expect(page.locator("footer")).toBeVisible();
+    await expect(page.getByRole("contentinfo")).toBeVisible();
     // Navigation label
     const nav = page.locator("nav[aria-label='Footer navigation']");
     await expect(nav).toBeVisible();
@@ -174,7 +192,7 @@ test.describe("CUA-49 Visual QA — Cuap landing + primitives", () => {
     const form = page.locator("form[aria-label='Formulir pendaftaran waitlist']");
     await expect(form).toBeVisible();
     // Email input has visible label (sr-only is OK)
-    const emailInput = page.locator("#hero-email");
+    const emailInput = page.locator("#waitlist-email");
     await expect(emailInput).toBeVisible();
     // Theme toggle aria-label
     const themeBtn = page.locator("button[aria-label]").first();
@@ -212,7 +230,7 @@ test.describe("CUA-49 Visual QA — Cuap landing + primitives", () => {
   test("waitlist form: submit enabled when email typed", async ({ page }) => {
     await page.goto("/");
     await page.waitForLoadState("networkidle");
-    await page.fill("#hero-email", "test@cuap.id");
+    await page.fill("#waitlist-email", "test@cuap.id");
     const btn = page.locator('button[type="submit"]');
     const isDisabled = await btn.evaluate(
       (el) => (el as HTMLButtonElement).disabled
