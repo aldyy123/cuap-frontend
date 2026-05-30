@@ -151,11 +151,11 @@ function HeroSection() {
               className="flex flex-col sm:flex-row gap-3"
               aria-label="Formulir pendaftaran waitlist"
             >
-              <label htmlFor="hero-email" className="sr-only">
+              <label htmlFor="waitlist-email" className="sr-only">
                 Alamat email
               </label>
               <input
-                id="hero-email"
+                id="waitlist-email"
                 type="email"
                 required
                 placeholder="Masukkan email kamu"
@@ -212,7 +212,7 @@ function HeroSection() {
             <div className="flex flex-col items-center gap-3 px-4 text-center">
               <div
                 className="w-14 h-14 rounded-full flex items-center justify-center"
-                style={{ backgroundColor: "var(--color-accent)", color: "#fff" }}
+                style={{ backgroundColor: "var(--color-accent)", color: "var(--color-text)" }}
                 aria-hidden="true"
               >
                 <Mic size={28} />
