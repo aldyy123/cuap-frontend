@@ -132,12 +132,11 @@ test.describe("CUA-49 Visual QA — Cuap landing + primitives", () => {
     expect(ratio).toBeGreaterThanOrEqual(3.0);
   });
 
-  // Primary button in light mode uses --color-accent-on-light (#D44A28) giving 4.37:1 with white text.
-  // This passes 3:1 (large text) threshold; a future brand token update could push it to full 4.5 AA.
-  test("contrast: white text on accent-on-light button ≥ 3.0", async () => {
-    const ratio = contrastRatio("#FFFFFF", LIGHT.accentOnLight);
-    console.log(`  white on accentOnLight: ${ratio.toFixed(2)}`);
-    expect(ratio).toBeGreaterThanOrEqual(3.0);
+  // Primary button uses dark charcoal (#2D2A32) on vivid accent (#FF6B47) — brand decision CUA-52.
+  test("contrast: dark text on accent button ≥ 4.5", async () => {
+    const ratio = contrastRatio("#2D2A32", LIGHT.accent);
+    console.log(`  dark text on accent: ${ratio.toFixed(2)}`);
+    expect(ratio).toBeGreaterThanOrEqual(4.5);
   });
 
   // ── 3. WCAG AA contrast — dark ───────────────────────────────────────────

@@ -25,8 +25,8 @@ const sizeStyles: Record<Size, string> = {
 
 const variantStyles: Record<Variant, React.CSSProperties> = {
   primary: {
-    backgroundColor: "var(--color-accent-on-light, var(--color-accent))",
-    color: "#fff",
+    backgroundColor: "var(--color-accent)",
+    color: "#2D2A32",
   },
   ghost: {
     backgroundColor: "transparent",
