@@ -122,7 +122,7 @@ function HeroSection() {
             style={{ fontSize: "clamp(2rem, 5vw, 3rem)", color: "var(--color-text)" }}
           >
             Ruang ngobrol untuk{" "}
-            <span style={{ color: "var(--color-accent)" }}>generasi Indonesia</span>
+            <span style={{ color: "var(--color-accent-on-light, var(--color-accent))" }}>generasi Indonesia</span>
           </h1>
 
           <p
@@ -187,7 +187,7 @@ function HeroSection() {
           )}
 
           <p className="mt-4 text-sm" style={{ color: "var(--color-text-muted)" }}>
-            Sudah <strong style={{ color: "var(--color-accent)" }}>10.000+</strong> pengguna bergabung
+            Sudah <strong style={{ color: "var(--color-text)" }}>10.000+</strong> pengguna bergabung
           </p>
         </div>
 
@@ -330,8 +330,8 @@ function Footer() {
           </a>
         </nav>
 
-        <p className="text-xs" style={{ color: "var(--color-text-muted)" }}>
-          © 2025 Cuap. All rights reserved.
+        <p className="text-xs" style={{ color: "var(--color-bg)", opacity: 0.6 }}>
+          © 2026 Cuap. All rights reserved.
         </p>
       </div>
     </footer>

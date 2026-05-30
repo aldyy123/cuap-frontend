@@ -8,7 +8,8 @@
   --color-surface: #FFFFFF;
   --color-surface-alt: #F8F6FA;
   --color-text: #2D2A32;
-  --color-text-muted: #8E8A95;
+  --color-text-muted: #6B6572;
+  --color-accent-on-light: #D44A28;
   --color-border: #C9C5D0;
   --color-live: #FF3B30;
   --color-success: #2EC4B6;
@@ -52,6 +53,7 @@
   --color-text: #FFF8F2;
   --color-text-muted: #C9C5D0;
   --color-border: #5C3B7A;
+  --color-accent-on-light: var(--color-accent);
 }
 
 @theme inline {
